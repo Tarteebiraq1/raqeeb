@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">رقيب</string>
+    <string name="acc_label">رقيب — حماية وقت الراحة</string>
+    <string name="acc_desc">رقيب يستخدم هذه الخدمة حتى يرجّع شاشة الراحة إذا انفتح تطبيق ثاني بوقت الراحة فقط. ما يقرا محتوى الشاشة ولا يجمع بيانات.</string>
+    <string name="admin_desc">يمنع حذف رقيب بدون علم الوالدين.</string>
+</resources>
