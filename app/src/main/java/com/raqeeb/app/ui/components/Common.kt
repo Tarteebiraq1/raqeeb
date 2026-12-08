@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -145,7 +146,7 @@ fun BackChevron(color: Color = Rq.Ink) {
     Canvas(Modifier.size(20.dp)) {
         val k = size.width / 24f
         val path = PathParser().parsePathString("M9 6l6 6-6 6").toPath()
-        androidx.compose.ui.graphics.drawscope.scale(k, k, pivot = Offset.Zero) {
+        scale(k, k, pivot = Offset.Zero) {
             drawPath(path, color, style = Stroke(2.4f, cap = StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
         }
     }
@@ -156,7 +157,7 @@ fun Icon(d: String, color: Color, size: Dp = 20.dp, stroke: Float = 2.2f, fill: 
     val path = remember(d) { PathParser().parsePathString(d).toPath() }
     Canvas(Modifier.size(size)) {
         val k = this.size.width / 24f
-        androidx.compose.ui.graphics.drawscope.scale(k, k, pivot = Offset.Zero) {
+        scale(k, k, pivot = Offset.Zero) {
             if (fill) drawPath(path, color)
             else drawPath(path, color, style = Stroke(stroke, cap = StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
         }
@@ -342,7 +343,7 @@ fun KidAvatar(boy: Boolean, size: Dp, modifier: Modifier = Modifier, ring: Brush
     ) {
         Canvas(Modifier.size(size * .78f)) {
             val k = this.size.width / 64f
-            androidx.compose.ui.graphics.drawscope.scale(k, k, pivot = Offset.Zero) {
+            scale(k, k, pivot = Offset.Zero) {
                 if (!boy) { drawCircle(Color(0xFF3B2F5C), 7f, Offset(12f, 30f)); drawCircle(Color(0xFF3B2F5C), 7f, Offset(52f, 30f)) }
                 drawCircle(if (boy) Color(0xFFF6CBA9) else Color(0xFFF2C3A0), 17f, Offset(32f, 36f))
                 paths.forEach { (p, c) -> drawPath(p, c) }

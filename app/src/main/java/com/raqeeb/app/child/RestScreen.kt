@@ -294,7 +294,7 @@ fun RestScreen(onDone: () -> Unit) {
                         listOf(15 to "15 دقيقة", 30 to "30 دقيقة", 60 to "ساعة").forEach { (m, l) ->
                             Box(
                                 Modifier.weight(1f).height(72.dp).clip(RoundedCornerShape(22.dp)).background(Color.White.copy(alpha = .1f))
-                                    .press { wake(if (m == 60) "انضافت لك ساعة" else "انضافت لك $m دقيقة") { Engine.apply(Engine.apply(it, "add", m), "resume") } },
+                                    .press { wake(if (m == 60) "انضافت لك ساعة" else "انضافت لك $m دقيقة") { Engine.apply(Engine.apply(it, "add", m), "resume", 0) } },
                                 contentAlignment = Alignment.Center
                             ) { T("+ $l", 17.sp, FontWeight.ExtraBold, Color.White, family = Baloo) }
                         }
